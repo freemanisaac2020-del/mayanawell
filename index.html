@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayana Wellness Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a08;
+    --deep: #111110;
+    --surface: #181815;
+    --card: #1e1e1a;
+    --gold: #c9a84c;
+    --gold-light: #e4c97a;
+    --gold-dim: #7a6228;
+    --cream: #f5ede0;
+    --muted: #7a7870;
+    --text: #d4cfc6;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Jost', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: linear-gradient(to bottom, rgba(10,10,8,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(10,10,8,0.97); }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; font-weight: 300; color: var(--cream); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 0.6rem 1.6rem;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1px; background: var(--gold); transition: 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 4rem 6rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); display: block; }
+
+  .hero-sub {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 420px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+    margin-bottom: 3rem;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1.5rem; align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+
+  .btn-primary {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 1rem 2.4rem;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: transparent;
+    padding: 1rem 0;
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold-dim);
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold-light); border-color: var(--gold-light); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.3s forwards;
+    filter: brightness(0.75) contrast(1.05);
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to right, var(--black) 0%, transparent 30%),
+                linear-gradient(to top, var(--black) 0%, transparent 30%);
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute; top: 2rem; right: 2rem; bottom: 2rem; left: 2rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    z-index: 2; pointer-events: none;
+  }
+
+  .hero-stats {
+    position: absolute; bottom: 4rem; left: 4rem; z-index: 3;
+    display: flex; gap: 3rem;
+    opacity: 0; animation: fadeUp 0.9s 1s forwards;
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--gold);
+    padding: 0.8rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-item {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    padding: 0 2.5rem;
+  }
+  .marquee-dot { margin: 0 0.5rem; opacity: 0.5; }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 10rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-wrap img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    filter: brightness(0.85);
+    display: block;
+  }
+  .about-img-wrap::before {
+    content: '';
+    position: absolute;
+    top: -1.5rem; left: -1.5rem;
+    width: 60%; height: 60%;
+    border: 1px solid var(--gold-dim);
+    z-index: -1;
+  }
+  .about-img-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: -1.5rem; right: -1.5rem;
+    width: 60%; height: 60%;
+    border: 1px solid var(--gold-dim);
+    z-index: -1;
+  }
+  .about-years {
+    position: absolute;
+    bottom: 2rem; right: -2rem;
+    background: var(--gold);
+    color: var(--black);
+    padding: 1.5rem 2rem;
+    text-align: center;
+  }
+  .about-years .num {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1;
+    display: block;
+  }
+  .about-years .lbl {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  .section-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::before { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--cream);
+    margin-bottom: 1.8rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  .section-body {
+    font-size: 0.88rem;
+    line-height: 2;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .about-divider {
+    width: 60px; height: 1px;
+    background: var(--gold-dim);
+    margin: 2rem 0;
+  }
+
+  /* ── SERVICES ── */
+  .services-section {
+    padding: 8rem 4rem;
+    background: var(--deep);
+  }
+  .services-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 5rem;
+  }
+  .services-header .section-label { justify-content: center; }
+  .services-header .section-label::before { display: none; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    cursor: pointer;
+    background: var(--card);
+  }
+  .service-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease, filter 0.5s;
+    filter: brightness(0.6) saturate(0.8);
+  }
+  .service-card:hover img {
+    transform: scale(1.06);
+    filter: brightness(0.45) saturate(0.6);
+  }
+
+  .service-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,8,0.95) 0%, transparent 50%);
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    transition: background 0.4s;
+  }
+  .service-card:hover .service-card-overlay {
+    background: linear-gradient(to top, rgba(10,10,8,0.98) 0%, rgba(10,10,8,0.4) 100%);
+  }
+
+  .service-num {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    position: absolute; top: 1rem; right: 1.5rem;
+    transition: color 0.4s;
+  }
+  .service-card:hover .service-num { color: rgba(201,168,76,0.3); }
+
+  .service-tag {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .service-name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  .service-desc {
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, opacity 0.4s;
+    opacity: 0;
+  }
+  .service-card:hover .service-desc { max-height: 100px; opacity: 1; }
+
+  .service-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 1rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .service-card:hover .service-arrow { opacity: 1; transform: translateX(0); }
+  .service-arrow::after { content: '→'; }
+
+  /* ── PRICING ── */
+  .pricing-section {
+    padding: 8rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .pricing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .pricing-tabs {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--gold-dim);
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .pricing-tab {
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.7rem 1.2rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    white-space: nowrap;
+    border-right: 1px solid var(--gold-dim);
+  }
+  .pricing-tab:last-child { border-right: none; }
+  .pricing-tab.active { background: var(--gold); color: var(--black); }
+  .pricing-tab:hover:not(.active) { background: rgba(201,168,76,0.08); color: var(--gold); }
+
+  .pricing-panel { display: none; }
+  .pricing-panel.active { display: block; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-dim);
+  }
+  .price-item {
+    background: var(--surface);
+    padding: 1.4rem 1.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    transition: background 0.3s;
+  }
+  .price-item:hover { background: var(--card); }
+  .price-name {
+    font-size: 0.82rem;
+    color: var(--text);
+    font-weight: 300;
+  }
+  .price-amount {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    white-space: nowrap;
+    font-weight: 400;
+  }
+  .price-amount .currency {
+    font-size: 0.7rem;
+    font-family: var(--font-body);
+    color: var(--muted);
+    margin-right: 0.2rem;
+  }
+
+  .payment-box {
+    margin-top: 3rem;
+    background: var(--card);
+    border: 1px solid var(--gold-dim);
+    padding: 2.5rem;
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .payment-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .payment-value {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--cream);
+    font-weight: 300;
+  }
+  .payment-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cta-banner img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.3) saturate(0.7);
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(135deg, rgba(10,10,8,0.8) 0%, rgba(10,10,8,0.5) 100%);
+  }
+  .cta-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .cta-title em { font-style: italic; color: var(--gold-light); }
+  .cta-sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    max-width: 400px;
+    margin-left: auto; margin-right: auto;
+    line-height: 1.8;
+  }
+  .cta-border {
+    position: absolute;
+    top: 2rem; right: 2rem; bottom: 2rem; left: 2rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    pointer-events: none; z-index: 2;
+  }
+
+  /* ── BLOG ── */
+  .blog-section {
+    padding: 8rem 4rem;
+    background: var(--deep);
+  }
+  .blog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .blog-card {
+    background: var(--card);
+    overflow: hidden;
+    transition: transform 0.4s;
+  }
+  .blog-card:hover { transform: translateY(-6px); }
+  .blog-card-body { padding: 1.8rem; }
+  .blog-cat {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .blog-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.35;
+    margin-bottom: 0.8rem;
+  }
+  .blog-excerpt {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+  .blog-link {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold-dim);
+    padding-bottom: 2px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .blog-link:hover { color: var(--gold-light); border-color: var(--gold-light); }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .contact-info { }
+  .contact-detail {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    align-items: flex-start;
+  }
+  .contact-detail:last-of-type { border-bottom: none; }
+  .contact-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--gold-dim);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .contact-text-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .contact-text-value {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--text);
+    padding: 0.9rem 1.1rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select { cursor: pointer; }
+  .form-group select option { background: var(--surface); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid rgba(201,168,76,0.12);
+    padding: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+  }
+  .footer-logo span { font-style: italic; color: var(--cream); }
+  .footer-copy {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .footer-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .footer-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 8rem 2rem 4rem; }
+    .hero-right { height: 50vw; min-height: 300px; }
+    .hero-right::after { display: none; }
+    .hero-stats { left: 2rem; bottom: 2rem; gap: 2rem; }
+
+    .about { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+    .about-img-wrap::before, .about-img-wrap::after { display: none; }
+    .about-years { right: 0; }
+    .about-img-wrap img { height: 400px; }
+
+    .services-section { padding: 5rem 2rem; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .pricing-section { padding: 5rem 2rem; }
+    .pricing-header { flex-direction: column; align-items: flex-start; }
+
+    .blog-section { padding: 5rem 2rem; }
+    .blog-grid { grid-template-columns: 1fr; }
+
+    .contact-section { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+
+    footer { padding: 2.5rem 2rem; flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-title { font-size: 2.8rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .stat-num { font-size: 1.6rem; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-tabs { width: 100%; }
+    .payment-box { gap: 2rem; }
+  }
+
+  /* Mobile nav overlay */
+  .mobile-nav {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(10,10,8,0.98);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+  .mobile-nav a:hover { color: var(--gold-light); }
+  .mobile-nav-close {
+    position: absolute; top: 1.5rem; right: 2rem;
+    font-size: 1.5rem; color: var(--gold); cursor: pointer; background: none; border: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">Mayana<span>Wellness</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#blog">Wellness</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Book Now</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="toggleMobileNav()">✕</button>
+  <a href="#about" onclick="toggleMobileNav()">About</a>
+  <a href="#services" onclick="toggleMobileNav()">Services</a>
+  <a href="#pricing" onclick="toggleMobileNav()">Pricing</a>
+  <a href="#blog" onclick="toggleMobileNav()">Wellness</a>
+  <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+  <a href="#contact" class="btn-primary" onclick="toggleMobileNav()">Book Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Eldoret, Kenya · Est. 2013</p>
+    <h1 class="hero-title">
+      Where stillness<br><em>becomes ritual.</em>
+    </h1>
+    <p class="hero-sub">Mayana Wellness Centre is a luxury sanctuary offering transformative spa treatments, holistic therapies, and premium wellness services designed to restore your deepest self.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#pricing" class="btn-ghost">View Pricing</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663493981553/Wsrbv66CYUWUJHJQzF7Lqx/mayana-about-african-eJzmCZZ8pi36qVvn5ZXDDq.webp" alt="Mayana Wellness Practitioner">
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">12+</span>
+      <p class="stat-label">Years of Practice</p>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">2,400+</span>
+      <p class="stat-label">Clients Served</p>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">18</span>
+      <p class="stat-label">Signature Treatments</p>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">5★</span>
+      <p class="stat-label">Average Rating</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Massage Therapy <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Hair Therapy <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Braiding Services <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Nails Tech <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Waxing Services <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Women's Health <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Psychotherapy <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Nutritional Consultation <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Sleep Wellness <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Light Therapy (LED) <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Massage Therapy <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Hair Therapy <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Braiding Services <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Nails Tech <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Waxing Services <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Women's Health <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Psychotherapy <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Nutritional Consultation <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Sleep Wellness <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Light Therapy (LED) <span class="marquee-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img-wrap reveal">
+    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663493981553/Wsrbv66CYUWUJHJQzF7Lqx/mayana-about-african-eJzmCZZ8pi36qVvn5ZXDDq.webp" alt="About Mayana Wellness">
+    <div class="about-years">
+      <span class="num">12+</span>
+      <span class="lbl">Years of<br>Practice</span>
+    </div>
+  </div>
+  <div class="reveal" style="transition-delay:0.2s">
+    <p class="section-label">Our Philosophy</p>
+    <h2 class="section-title">Healing is not a destination —<br><em>it is a practice.</em></h2>
+    <p class="section-body">At Mayana Wellness Centre, we believe that true wellbeing emerges from the sacred intersection of body, mind, and spirit. Our sanctuary was founded on the principle that every person deserves a space to slow down, breathe deeply, and return to themselves.</p>
+    <div class="about-divider"></div>
+    <p class="section-body">Each treatment is thoughtfully crafted by our team of master therapists, drawing from ancient healing traditions and modern wellness science to create experiences that are both deeply restorative and profoundly transformative.</p>
+    <a href="#services" class="btn-primary">Discover Our Services</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="services-header reveal">
+    <p class="section-label">Our Services</p>
+    <h2 class="section-title">Comprehensive wellness for<br><em>mind, body & spirit.</em></h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663493981553/Wsrbv66CYUWUJHJQzF7Lqx/mayana-massage-african-VRMuf2WSfN9qLPfVos76dW.webp" alt="Massage Therapy">
+      <div class="service-card-overlay">
+        <span class="service-num">01</span>
+        <p class="service-tag">Therapeutic</p>
+        <h3 class="service-name">Massage Therapy</h3>
+        <p class="service-desc">Swedish, deep tissue, hot stone, and signature massage treatments designed to release tension and restore vitality.</p>
+        <span class="service-arrow">Book Now</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663493981553/Wsrbv66CYUWUJHJQzF7Lqx/mayana-hair-african-ndVi8fpYTtP6J9pDdndAnt.webp" alt="Hair Therapy">
+      <div class="service-card-overlay">
+        <span class="service-num">02</span>
+        <p class="service-tag">Premium</p>
+        <h3 class="service-name">Hair Therapy</h3>
+        <p class="service-desc">Korean moisture, L'Oreal, color, protein, and hot oil treatments for lustrous, healthy hair.</p>
+        <span class="service-arrow">Book Now</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663493981553/Wsrbv66CYUWUJHJQzF7Lqx/mayana-braiding-service-JaKGXwboBrfsSsGkAjLnsB.webp" alt="Braiding Services">
+      <div class="service-card-overlay">
+        <span class="service-num">03</span>
+        <p class="service-tag">Artistry</p>
+        <h3 class="service-name">Braiding Services</h3>
+        <p class="service-desc">Expert braiding including knotless, Ghanaian lines, Nubian twist, Mambo twist, weaving, and crochet.</p>
+        <span class="service-arrow">Book Now</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663493981553/Wsrbv66CYUWUJHJQzF7Lqx/mayana-nails-african-KFJQQM6CSTYZLFYXTfPHnn.webp" alt="Nails Tech">
+      <div class="service-card-overlay">
+        <span class="service-num">04</span>
+        <p class="service-tag">Luxury</p>
+        <h3 class="service-name">Nails Tech</h3>
+        <p class="service-desc">Gel, builder, acrylics, tips, pedicures, and signature nail art for the perfect finish.</p>
+        <span class="service-arrow">Book Now</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663493981553/Wsrbv66CYUWUJHJQzF7Lqx/mayana-waxing-service-EevG6jCvh72H3HG8R6JM6M.webp" alt="Waxing Services">
+      <div class="service-card-overlay">
+        <span class="service-num">05</span>
+        <p class="service-tag">Beauty</p>
+        <h3 class="service-name">Waxing Services</h3>
+        <p class="service-desc">Professional eyebrow, facial, under-arm, bikini, Brazilian, and vajacial waxing treatments.</p>
+        <span class="service-arrow">Book Now</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663493981553/Wsrbv66CYUWUJHJQzF7Lqx/mayana-womens-health-aUxzJXHyzTfz3f3mkGbtWA.webp" alt="Women's Health">
+      <div class="service-card-overlay">
+        <span class="service-num">06</span>
+        <p class="service-tag">Wellness</p>
+        <h3 class="service-name">Women's Health</h3>
+        <p class="service-desc">Specialized care for hormonal balance, fertility, menopause, PCOS, and women's health concerns.</p>
+        <span class="service-arrow">Book Now</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663493981553/Wsrbv66CYUWUJHJQzF7Lqx/mayana-massage-african-VRMuf2WSfN9qLPfVos76dW.webp" alt="Psychotherapy">
+      <div class="service-card-overlay">
+        <span class="service-num">07</span>
+        <p class="service-tag">Mental Health</p>
+        <h3 class="service-name">Psychotherapy</h3>
+        <p class="service-desc">Professional mental health counseling to support emotional wellbeing and personal growth.</p>
+        <span class="service-arrow">Book Now</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663493981553/Wsrbv66CYUWUJHJQzF7Lqx/mayana-hair-african-ndVi8fpYTtP6J9pDdndAnt.webp" alt="Nutritional Consultation">
+      <div class="service-card-overlay">
+        <span class="service-num">08</span>
+        <p class="service-tag">Nutrition</p>
+        <h3 class="service-name">Nutritional Consultation</h3>
+        <p class="service-desc">Personalized meal plans and nutritional guidance designed for your body's unique needs.</p>
+        <span class="service-arrow">Book Now</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663493981553/Wsrbv66CYUWUJHJQzF7Lqx/mayana-nails-african-KFJQQM6CSTYZLFYXTfPHnn.webp" alt="Light Therapy">
+      <div class="service-card-overlay">
+        <span class="service-num">09</span>
+        <p class="service-tag">Beauty</p>
+        <h3 class="service-name">Light Therapy (LED)</h3>
+        <p class="service-desc">Advanced LED light therapy to penetrate skin layers and stimulate natural repair and rejuvenation.</p>
+        <span class="service-arrow">Book Now</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="pricing-header reveal">
+    <div>
+      <p class="section-label">Our Pricing</p>
+      <h2 class="section-title">Transparent pricing,<br><em>every service.</em></h2>
+    </div>
+    <div class="pricing-tabs" id="pricingTabs">
+      <button class="pricing-tab active" onclick="switchTab('massage')">Massage</button>
+      <button class="pricing-tab" onclick="switchTab('hair')">Hair</button>
+      <button class="pricing-tab" onclick="switchTab('braiding')">Braiding</button>
+      <button class="pricing-tab" onclick="switchTab('nails')">Nails</button>
+    </div>
+  </div>
+
+  <div class="pricing-panel active reveal" id="tab-massage">
+    <div class="pricing-grid">
+      <div class="price-item"><span class="price-name">Swedish</span><span class="price-amount"><span class="currency">KSH</span>2,500</span></div>
+      <div class="price-item"><span class="price-name">Deep Tissue</span><span class="price-amount"><span class="currency">KSH</span>3,500</span></div>
+      <div class="price-item"><span class="price-name">Back</span><span class="price-amount"><span class="currency">KSH</span>1,500</span></div>
+      <div class="price-item"><span class="price-name">Head &amp; Neck</span><span class="price-amount"><span class="currency">KSH</span>500</span></div>
+      <div class="price-item"><span class="price-name">Hot Stone</span><span class="price-amount"><span class="currency">KSH</span>4,500</span></div>
+      <div class="price-item"><span class="price-name">Signature</span><span class="price-amount"><span class="currency">KSH</span>4,000</span></div>
+      <div class="price-item"><span class="price-name">Lower Limbs</span><span class="price-amount"><span class="currency">KSH</span>500</span></div>
+      <div class="price-item"><span class="price-name">Upper Limbs</span><span class="price-amount"><span class="currency">KSH</span>500</span></div>
+      <div class="price-item"><span class="price-name">Aromatherapy</span><span class="price-amount"><span class="currency">KSH</span>2,500</span></div>
+    </div>
+  </div>
+
+  <div class="pricing-panel" id="tab-hair">
+    <div class="pricing-grid">
+      <div class="price-item"><span class="price-name">Korean Moisture Treatment</span><span class="price-amount"><span class="currency">KSH</span>1,500</span></div>
+      <div class="price-item"><span class="price-name">L'Oreal Moisture Treatment</span><span class="price-amount"><span class="currency">KSH</span>2,500</span></div>
+      <div class="price-item"><span class="price-name">Color Treatment</span><span class="price-amount"><span class="currency">KSH</span>2,500</span></div>
+      <div class="price-item"><span class="price-name">Protein Treatment</span><span class="price-amount"><span class="currency">KSH</span>2,500</span></div>
+      <div class="price-item"><span class="price-name">Post-Chemical Treatment</span><span class="price-amount"><span class="currency">KSH</span>4,500</span></div>
+      <div class="price-item"><span class="price-name">Hot Oil Treatment</span><span class="price-amount"><span class="currency">KSH</span>3,500</span></div>
+    </div>
+  </div>
+
+  <div class="pricing-panel" id="tab-braiding">
+    <div class="pricing-grid">
+      <div class="price-item"><span class="price-name">Knotless (Medium Long)</span><span class="price-amount"><span class="currency">KSH</span>2,500</span></div>
+      <div class="price-item"><span class="price-name">Knotless (Small Short)</span><span class="price-amount"><span class="currency">KSH</span>1,500</span></div>
+      <div class="price-item"><span class="price-name">Ghanaian Lines / Cornrows</span><span class="price-amount"><span class="currency">KSH</span>800–1,500</span></div>
+      <div class="price-item"><span class="price-name">Mini / Micro Twist</span><span class="price-amount"><span class="currency">KSH</span>1,500–2,500</span></div>
+      <div class="price-item"><span class="price-name">Nubian Twist</span><span class="price-amount"><span class="currency">KSH</span>2,000–2,500</span></div>
+      <div class="price-item"><span class="price-name">Mambo / Marley Twist</span><span class="price-amount"><span class="currency">KSH</span>2,000</span></div>
+      <div class="price-item"><span class="price-name">Weaving</span><span class="price-amount"><span class="currency">KSH</span>1,500–2,500</span></div>
+      <div class="price-item"><span class="price-name">Crochet / Tuck &amp; Sew</span><span class="price-amount"><span class="currency">KSH</span>1,500</span></div>
+      <div class="price-item"><span class="price-name">Box Braids</span><span class="price-amount"><span class="currency">KSH</span>1,000–2,600</span></div>
+    </div>
+  </div>
+
+  <div class="pricing-panel" id="tab-nails">
+    <div class="pricing-grid">
+      <div class="price-item"><span class="price-name">Plain Gel / Top Coat</span><span class="price-amount"><span class="currency">KSH</span>250</span></div>
+      <div class="price-item"><span class="price-name">Builder Plain</span><span class="price-amount"><span class="currency">KSH</span>500</span></div>
+      <div class="price-item"><span class="price-name">Builder + Gel</span><span class="price-amount"><span class="currency">KSH</span>750</span></div>
+      <div class="price-item"><span class="price-name">Tips Plain</span><span class="price-amount"><span class="currency">KSH</span>500</span></div>
+      <div class="price-item"><span class="price-name">Tips + Builder Gel</span><span class="price-amount"><span class="currency">KSH</span>1,000</span></div>
+      <div class="price-item"><span class="price-name">Acrylics</span><span class="price-amount"><span class="currency">KSH</span>1,750</span></div>
+      <div class="price-item"><span class="price-name">Signature Pedicure</span><span class="price-amount"><span class="currency">KSH</span>1,250</span></div>
+      <div class="price-item"><span class="price-name">Manicure + Gel</span><span class="price-amount"><span class="currency">KSH</span>750</span></div>
+      <div class="price-item"><span class="price-name">Normal Pedicure + Gel</span><span class="price-amount"><span class="currency">KSH</span>750</span></div>
+    </div>
+  </div>
+
+  <div class="payment-box reveal">
+    <div>
+      <p class="payment-label">Payment Method</p>
+      <p class="payment-value">Lipa na M-Pesa</p>
+      <p class="payment-sub">Accepted at all Mayana Wellness locations</p>
+    </div>
+    <div>
+      <p class="payment-label">Paybill Number</p>
+      <p class="payment-value">522533</p>
+    </div>
+    <div>
+      <p class="payment-label">Account Number</p>
+      <p class="payment-value">7666744</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663493981553/Wsrbv66CYUWUJHJQzF7Lqx/mayana-banner-6FhfRTKgLzMsnJxakzaJMn.webp" alt="Mayana Wellness">
+  <div class="cta-border"></div>
+  <div class="cta-content">
+    <h2 class="cta-title">Your sanctuary<br><em>awaits you.</em></h2>
+    <p class="cta-sub">Take the first step toward restoration. Every journey to wellness begins with a single, intentional choice.</p>
+    <a href="#contact" class="btn-primary">Begin Your Journey</a>
+  </div>
+</div>
+
+<!-- BLOG -->
+<section class="blog-section" id="blog">
+  <div class="blog-header reveal" style="max-width:1400px;margin:0 auto 4rem;">
+    <div>
+      <p class="section-label">Wellness Resources</p>
+      <h2 class="section-title">Insights to guide your<br><em>wellness journey.</em></h2>
+    </div>
+    <a href="#" class="btn-ghost">View All Articles</a>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card reveal">
+      <div class="blog-card-body">
+        <p class="blog-cat">Wellness</p>
+        <h3 class="blog-title">The 5-Minute Daily Reset That Can Change Your Entire Day</h3>
+        <p class="blog-excerpt">Most people don't need a life overhaul — they need a reset. In just five minutes, you can shift your energy and regain control of your day.</p>
+        <a href="#" class="blog-link">Read More</a>
+      </div>
+    </div>
+    <div class="blog-card reveal" style="transition-delay:0.15s">
+      <div class="blog-card-body">
+        <p class="blog-cat">Mental Health</p>
+        <h3 class="blog-title">Why You Feel Burnt Out Even When You're Not That Busy</h3>
+        <p class="blog-excerpt">Burnout isn't always about doing too much — sometimes it's about doing too much of what drains you.</p>
+        <a href="#" class="blog-link">Read More</a>
+      </div>
+    </div>
+    <div class="blog-card reveal" style="transition-delay:0.3s">
+      <div class="blog-card-body">
+        <p class="blog-cat">Sleep</p>
+        <h3 class="blog-title">Sleep Is the New Productivity Hack</h3>
+        <p class="blog-excerpt">If you're trying to be more productive but constantly feel tired, the problem isn't your work ethic — it's your sleep.</p>
+        <a href="#" class="blog-link">Read More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="reveal">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">Your sanctuary<br><em>awaits you.</em></h2>
+    <p class="section-body">Reach out to our team to book a treatment, enquire about services, or ask any questions. We respond within 24 hours.</p>
+    <div class="about-divider"></div>
+
+    <div class="contact-detail">
+      <div class="contact-icon">📍</div>
+      <div>
+        <p class="contact-text-label">Location</p>
+        <p class="contact-text-value">Eldoret, Kenya</p>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">📞</div>
+      <div>
+        <p class="contact-text-label">Phone</p>
+        <p class="contact-text-value">+254 111 220647<br>+254 723 806957</p>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">✉</div>
+      <div>
+        <p class="contact-text-label">Email</p>
+        <p class="contact-text-value">info@mayanawell.com</p>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">🕐</div>
+      <div>
+        <p class="contact-text-label">Hours</p>
+        <p class="contact-text-value">By Appointment Only</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal" style="transition-delay:0.2s">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" placeholder="Your full name">
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label>Service of Interest</label>
+      <select>
+        <option value="">Select a service</option>
+        <option>Massage Therapy</option>
+        <option>Hair Therapy</option>
+        <option>Braiding Services</option>
+        <option>Nails Tech</option>
+        <option>Waxing Services</option>
+        <option>Women's Health & Wellness</option>
+        <option>Psychotherapy Services</option>
+        <option>Nutritional Consultation</option>
+        <option>Sleep Wellness Program</option>
+        <option>Light Therapy (LED)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Tell us how we can help you..."></textarea>
+    </div>
+    <button class="btn-primary" style="width:100%;border:none;cursor:pointer;font-size:0.72rem;">Send Enquiry</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mayana<span>Wellness</span> Centre</div>
+  <p class="footer-copy">© 2026 Mayana Wellness Centre. All rights reserved.</p>
+  <ul class="footer-links">
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Terms</a></li>
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Facebook</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Pricing tabs
+  function switchTab(name) {
+    document.querySelectorAll('.pricing-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.pricing-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Mobile nav
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+</script>
+</body>
+</html>
